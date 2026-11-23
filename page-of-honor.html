@@ -1,0 +1,266 @@
+<title>John Omar Rasheed</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a court record of a life. One narrow column like a filed document, docket-style entries, a clerk's seal at the close. */
+:root {
+  --paper: #eef1f4;      /* ledger paper, cool */
+  --sheet: #fbfcfd;
+  --ink: #17233a;        /* record ink */
+  --ink-soft: #4a5872;
+  --rule: #c9d1dc;
+  --brass: #9a7322;      /* seal brass */
+  --brass-soft: #ead9b4;
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0d1422; --sheet: #141d2f; --ink: #e6eaf1; --ink-soft: #a5b0c4;
+    --rule: #2c3a53; --brass: #d6ae5c; --brass-soft: #3a3020; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0d1422; --sheet: #141d2f; --ink: #e6eaf1; --ink-soft: #a5b0c4;
+  --rule: #2c3a53; --brass: #d6ae5c; --brass-soft: #3a3020; color-scheme: dark;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2.5rem 4rem;
+}
+.sheet {
+  max-width: 44rem;
+  margin: 0 auto;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  padding: clamp(1.5rem, 5vw, 3.75rem);
+  display: grid;
+  gap: 3.25rem;
+}
+.label {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+h1, h2 { text-wrap: balance; margin: 0; font-weight: 500; }
+h2 {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  line-height: 1.2;
+}
+p { margin: 0; }
+.prose { display: grid; gap: 1.1rem; max-width: 36rem; }
+
+/* Caption block */
+header { display: grid; gap: 1.25rem; border-bottom: 1px solid var(--rule); padding-bottom: 2.5rem; }
+.caption-line { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+h1 {
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 9vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+h1 .dad {
+  display: block;
+  font-style: italic;
+  font-size: 0.42em;
+  color: var(--brass);
+  margin-top: 0.6rem;
+  letter-spacing: 0;
+}
+.meta {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem;
+}
+.lede { font-size: 1.3rem; line-height: 1.55; max-width: 34rem; }
+
+/* Docket entries */
+section { display: grid; gap: 1.5rem; }
+ol.docket { list-style: none; margin: 0; padding: 0; display: grid; }
+.docket li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+.docket li:last-child { border-bottom: 1px solid var(--rule); }
+.entry-no {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  padding-top: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+.entry-no b { display: block; font-family: var(--display); font-size: 1.6rem; color: var(--ink); font-weight: 500; letter-spacing: 0; }
+.docket h3 { margin: 0 0 0.35rem; font-size: 1.15rem; font-weight: 600; }
+.docket p { color: var(--ink-soft); }
+
+/* His word */
+blockquote {
+  margin: 0;
+  padding-block: 2rem;
+  border-block: 3px double var(--brass);
+  text-align: center;
+  display: grid; gap: 1rem;
+}
+blockquote p {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(1.6rem, 5vw, 2.3rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+blockquote footer { font-size: 1rem; color: var(--ink-soft); }
+
+/* Gifts */
+dl.gifts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
+.gift { padding: 1.1rem 0; border-bottom: 1px solid var(--rule); display: grid; gap: 0.2rem; padding-right: 1rem; }
+.gift dt { font-family: var(--display); font-size: 1.35rem; }
+.gift dd { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+
+/* Character */
+ul.traits { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.traits li {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+/* Letter */
+.letter { background: var(--paper); padding: clamp(1.25rem, 4vw, 2rem); display: grid; gap: 1rem; }
+.letter .sign { font-style: italic; color: var(--ink-soft); }
+
+/* Seal and filing */
+.filing { display: flex; align-items: center; gap: 1.75rem; flex-wrap: wrap; border-top: 1px solid var(--rule); padding-top: 2.5rem; }
+.seal {
+  flex: none;
+  width: 7.5rem; height: 7.5rem;
+  border-radius: 50%;
+  border: 3px double var(--brass);
+  color: var(--brass);
+  display: grid; place-content: center; text-align: center;
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; line-height: 1.5;
+  transform: rotate(-9deg);
+  background: var(--brass-soft);
+}
+.seal strong { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0; display: block; line-height: 1.1; }
+.filing p { flex: 1 1 16rem; min-width: 0; font-size: 1rem; color: var(--ink-soft); }
+
+@media (max-width: 30rem) {
+  .docket li { grid-template-columns: 1fr; gap: 0.25rem; }
+  .entry-no b { display: inline; font-size: 1.1rem; margin-left: 0.4rem; }
+}
+</style>
+
+<main class="sheet">
+  <header>
+    <div class="caption-line">
+      <span class="label">In honor of</span>
+      <span class="label">Page of Honor</span>
+    </div>
+    <h1>John Omar Rasheed<span class="dad">known to all of us as Dad</span></h1>
+    <div class="meta">
+      <span>Retired Head Clerk</span>
+      <span>Georgia, USA</span>
+      <span>Rwanda since 2023</span>
+    </div>
+    <p class="lede">He never married and never had a child of his own. Yet today a house stands, students sit in lecture halls, and a whole family of people call him Dad.</p>
+  </header>
+
+  <section aria-labelledby="record">
+    <span class="label">The record of his life</span>
+    <h2 id="record">For more than forty years he kept the court's records. This is his.</h2>
+    <ol class="docket">
+      <li>
+        <div class="entry-no">ENTRY<b>1</b></div>
+        <div>
+          <h3>The firstborn</h3>
+          <p>When his parents died, John was still young. As the eldest of his house, he took on his brothers and sisters and raised them himself. Responsibility came to him early, and it never left.</p>
+        </div>
+      </li>
+      <li>
+        <div class="entry-no">ENTRY<b>2</b></div>
+        <div>
+          <h3>The working years</h3>
+          <p>He worked wherever there was work, including keeping inventory. Each job taught him the value of being reliable, of doing what you said you would do.</p>
+        </div>
+      </li>
+      <li>
+        <div class="entry-no">ENTRY<b>3</b></div>
+        <div>
+          <h3>The courthouse</h3>
+          <p>A friend brought him in to cover for someone. He was meant to be temporary. He stayed for more than forty years, became a permanent clerk, and rose to Head Clerk of the court before he retired.</p>
+        </div>
+      </li>
+      <li>
+        <div class="entry-no">ENTRY<b>4</b></div>
+        <div>
+          <h3>Rwanda</h3>
+          <p>In 2023 he came to Rwanda, a country he admires for being clean and safe. He did not come to rest. He came and kept giving.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <blockquote>
+    <span class="label">His word</span>
+    <p>“I will pay for it. You don’t need to pay a cent.”</p>
+    <footer>He makes the biggest promises casually, and he keeps every one of them.</footer>
+  </blockquote>
+
+  <section aria-labelledby="gave">
+    <span class="label">What he has given</span>
+    <h2 id="gave">He lives on his pension, and he spends it on us.</h2>
+    <dl class="gifts">
+      <div class="gift"><dt>A home</dt><dd>He built a house for the mother of one of the young men he supports.</dd></div>
+      <div class="gift"><dt>Daily needs</dt><dd>He has paid that family’s bills, and he still does.</dd></div>
+      <div class="gift"><dt>Bachelor’s degrees</dt><dd>He has paid university tuition for many students.</dd></div>
+      <div class="gift"><dt>A master’s degree</dt><dd>He is paying for the master’s studies of the person writing this page.</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="who">
+    <span class="label">The man himself</span>
+    <h2 id="who">Wise, funny, and as good as his word</h2>
+    <div class="prose">
+      <p>Dad loves to talk. He tells stories from his life and shares his views on the world, and he makes people laugh while he does it. He smiles at small things.</p>
+      <p>To him, a promise is everything. That is why the one thing he cannot stand is betrayal.</p>
+    </div>
+    <ul class="traits" aria-label="His character">
+      <li>Firstborn</li><li>Wise</li><li>Keeps his word</li><li>Storyteller</li><li>Funny</li><li>Generous</li><li>Loyal</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="letter">
+    <span class="label">From one of his children</span>
+    <div class="letter">
+      <h2 id="letter">How I met Dad</h2>
+      <p>I met Dad through a friend from college, a young man Dad had already helped in every way: he built his mother’s house, paid the family’s bills, and paid for his studies. When I came to visit, I expected to meet a kind man. I met a father.</p>
+      <p>He told me he would pay for my master’s the same way he says everything, simply, as if it were nothing. To me it was everything.</p>
+      <p class="sign">One of his many children</p>
+    </div>
+  </section>
+
+  <div class="filing">
+    <div class="seal" aria-hidden="true">FILED<strong>Dad</strong>NOV 2026</div>
+    <p>Entered into the record with love and gratitude by the children of John Omar Rasheed, in Georgia and in Rwanda, so that what he gave is never forgotten.</p>
+  </div>
+</main>
