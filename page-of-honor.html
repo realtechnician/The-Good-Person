@@ -13,6 +13,7 @@
   --rule: #c9d1dc;
   --brass: #9a7322;      /* seal brass */
   --brass-soft: #ead9b4;
+  --on-brass: #ffffff;
   --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
   --body: "Source Serif 4", Georgia, "Times New Roman", serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -20,12 +21,12 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #0d1422; --sheet: #141d2f; --ink: #e6eaf1; --ink-soft: #a5b0c4;
-    --rule: #2c3a53; --brass: #d6ae5c; --brass-soft: #3a3020; color-scheme: dark;
+    --rule: #2c3a53; --brass: #d6ae5c; --brass-soft: #3a3020; --on-brass: #0d1422; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #0d1422; --sheet: #141d2f; --ink: #e6eaf1; --ink-soft: #a5b0c4;
-  --rule: #2c3a53; --brass: #d6ae5c; --brass-soft: #3a3020; color-scheme: dark;
+  --rule: #2c3a53; --brass: #d6ae5c; --brass-soft: #3a3020; --on-brass: #0d1422; color-scheme: dark;
 }
 
 body {
@@ -148,6 +149,47 @@ ul.traits { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: w
 .letter { background: var(--paper); padding: clamp(1.25rem, 4vw, 2rem); display: grid; gap: 1rem; }
 .letter .sign { font-style: italic; color: var(--ink-soft); }
 
+/* Message wall */
+.wall-lede { max-width: 36rem; color: var(--ink-soft); }
+.wall-list { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.note { padding-block: 1.4rem; border-bottom: 1px solid var(--rule); display: grid; gap: 0.5rem; }
+.note-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.9rem; }
+.note h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 1.3rem; }
+.note .rel { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-soft); }
+.note .mine { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass); }
+.note p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.note .remove {
+  justify-self: start; font: inherit; font-family: var(--mono); font-size: 0.75rem;
+  background: none; border: 1px solid var(--rule); color: var(--ink-soft);
+  padding: 0.2rem 0.6rem; border-radius: 2px; cursor: pointer;
+}
+.note .remove.armed { border-color: var(--brass); color: var(--brass); }
+.wall-empty { padding-block: 1.4rem; border-bottom: 1px solid var(--rule); color: var(--ink-soft); font-style: italic; }
+.wall-status:empty, .form-msg:empty { display: none; }
+.wall-status, .wall-note { font-size: 0.95rem; color: var(--ink-soft); }
+.wall-form { background: var(--paper); padding: clamp(1.25rem, 4vw, 2rem); display: grid; gap: 1rem; }
+.wall-form h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 1.35rem; }
+.field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
+.wall-form label { display: grid; gap: 0.35rem; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.06em; color: var(--ink-soft); min-width: 0; }
+.wall-form label.check { display: flex; align-items: center; gap: 0.5rem; letter-spacing: 0; }
+.wall-form input[type="text"], .wall-form textarea {
+  font: inherit; font-family: var(--body); font-size: 1rem; letter-spacing: 0;
+  color: var(--ink); background: var(--sheet);
+  border: 1px solid var(--rule); border-radius: 2px; padding: 0.6rem 0.75rem; width: 100%; box-sizing: border-box;
+}
+.wall-form textarea { resize: vertical; line-height: 1.6; }
+.wall-form input:focus-visible, .wall-form textarea:focus-visible, .wall-form button:focus-visible, .note .remove:focus-visible {
+  outline: 2px solid var(--brass); outline-offset: 2px;
+}
+.form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.wall-form button[type="submit"] {
+  font-family: var(--mono); font-size: 0.85rem; letter-spacing: 0.06em;
+  background: var(--brass); color: var(--on-brass); border: 0; border-radius: 2px;
+  padding: 0.7rem 1.2rem; cursor: pointer;
+}
+.wall-form button[disabled] { opacity: 0.6; cursor: progress; }
+.form-msg { font-size: 0.95rem; color: var(--ink-soft); }
+
 /* Seal and filing */
 .filing { display: flex; align-items: center; gap: 1.75rem; flex-wrap: wrap; border-top: 1px solid var(--rule); padding-top: 2.5rem; }
 .seal {
@@ -261,8 +303,202 @@ ul.traits { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: w
     </div>
   </section>
 
+  <section aria-labelledby="wall" class="wall">
+    <span class="label">Messages to Dad</span>
+    <h2 id="wall">Words from his many children</h2>
+    <p class="wall-lede">Everyone Dad has helped can leave him a few words here: the people who lived under his roof, the students whose fees he paid, and the families he stood beside.</p>
+    <div id="wall-list" class="wall-list">
+      <p class="wall-empty">Messages to Dad will appear here. Sign in to claude.ai to read them and add your own.</p>
+    </div>
+    <p id="wall-status" class="wall-status" role="status"></p>
+    <div id="wall-form-wrap" hidden>
+      <form id="wall-form" class="wall-form" novalidate>
+        <h3 id="wall-form-title">Leave your message</h3>
+        <label class="check" id="behalf-row" hidden><input type="checkbox" id="wall-behalf"> I’m adding a message someone sent me</label>
+        <div class="field-row">
+          <label for="wall-name"><span id="name-label">Your name</span><input type="text" id="wall-name" maxlength="80" autocomplete="name"></label>
+          <label for="wall-relation"><span id="relation-label">How you know Dad (optional)</span><input type="text" id="wall-relation" maxlength="80" placeholder="For example: one of the students he sponsors"></label>
+        </div>
+        <label for="wall-text"><span>Message</span><textarea id="wall-text" rows="5" maxlength="2000"></textarea></label>
+        <div class="form-foot">
+          <button type="submit" id="wall-submit">Add my message</button>
+          <span id="wall-form-msg" class="form-msg" role="status"></span>
+        </div>
+      </form>
+    </div>
+    <p id="wall-note" class="wall-note" hidden>You can read the messages here. To add your own, ask the person who shared this page with you to invite you as an editor, or send them your message and they will add it for you.</p>
+  </section>
+
   <div class="filing">
     <div class="seal" aria-hidden="true">FILED<strong>Dad</strong>NOV 2026</div>
     <p>Entered into the record with love and gratitude by the children of John Omar Rasheed, in Georgia and in Rwanda, so that what he gave is never forgotten.</p>
   </div>
 </main>
+
+<script>
+(async () => {
+  const $ = (id) => document.getElementById(id);
+  const list = $("wall-list"), status = $("wall-status"), formWrap = $("wall-form-wrap");
+  const form = $("wall-form"), nameIn = $("wall-name"), relIn = $("wall-relation"), textIn = $("wall-text");
+  const submit = $("wall-submit"), formMsg = $("wall-form-msg"), behalf = $("wall-behalf");
+
+  const c = window.claude;
+  if (!c || typeof c.use !== "function") return;
+  let db = null, user = null;
+  try { [db, user] = await Promise.all([c.use("db"), c.use("user")]); } catch (e) { return; }
+  if (!db) return;
+
+  const uid = user ? await user.id() : null;
+  const isOwner = user ? await user.isOwner() : false;
+  const canWrite = user ? await user.can("data.write") : null;
+
+  const docs = new Map();
+  let prefilled = false, touched = false;
+
+  function readOnly() {
+    formWrap.hidden = true;
+    $("wall-note").hidden = false;
+  }
+  if (uid && canWrite !== false) {
+    formWrap.hidden = false;
+    if (isOwner) $("behalf-row").hidden = false;
+  } else {
+    readOnly();
+  }
+  [nameIn, relIn, textIn].forEach((el) => el.addEventListener("input", () => { touched = true; }));
+
+  function fillOwn() {
+    const own = docs.get(uid);
+    nameIn.value = own ? own.name || "" : "";
+    relIn.value = own ? own.relation || "" : "";
+    textIn.value = own ? own.text || "" : "";
+    submit.textContent = own ? "Save changes" : "Add my message";
+    $("wall-form-title").textContent = own ? "Your message" : "Leave your message";
+  }
+
+  behalf.addEventListener("change", () => {
+    formMsg.textContent = "";
+    if (behalf.checked) {
+      nameIn.value = relIn.value = textIn.value = "";
+      $("name-label").textContent = "Their name";
+      $("relation-label").textContent = "How they know Dad (optional)";
+      $("wall-form-title").textContent = "Add a message someone sent you";
+      submit.textContent = "Add this message";
+    } else {
+      $("name-label").textContent = "Your name";
+      $("relation-label").textContent = "How you know Dad (optional)";
+      fillOwn();
+    }
+  });
+
+  function render(snapDocs) {
+    docs.clear();
+    snapDocs.forEach((d) => { if (d.exists) docs.set(d.id, d.data()); });
+    list.replaceChildren();
+    if (!docs.size) {
+      const p = document.createElement("p");
+      p.className = "wall-empty";
+      p.textContent = "No messages yet. Be the first to write to Dad.";
+      list.append(p);
+    }
+    for (const [id, m] of docs) {
+      const art = document.createElement("article");
+      art.className = "note";
+      const head = document.createElement("div");
+      head.className = "note-head";
+      const h = document.createElement("h3");
+      h.textContent = m.name || "A friend of Dad";
+      head.append(h);
+      if (m.relation) {
+        const r = document.createElement("span");
+        r.className = "rel";
+        r.textContent = m.relation;
+        head.append(r);
+      }
+      if (id === uid) {
+        const mine = document.createElement("span");
+        mine.className = "mine";
+        mine.textContent = "Your message";
+        head.append(mine);
+      }
+      const p = document.createElement("p");
+      p.textContent = m.text || "";
+      art.append(head, p);
+      if (isOwner) art.append(removeButton(id));
+      list.append(art);
+    }
+    if (uid && !prefilled && !touched && !behalf.checked) { fillOwn(); prefilled = true; }
+  }
+
+  function removeButton(id) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "remove";
+    b.textContent = "Remove";
+    let timer = null;
+    b.addEventListener("click", async () => {
+      if (!b.classList.contains("armed")) {
+        b.classList.add("armed");
+        b.textContent = "Click again to remove";
+        timer = setTimeout(() => { b.classList.remove("armed"); b.textContent = "Remove"; }, 4000);
+        return;
+      }
+      clearTimeout(timer);
+      b.disabled = true;
+      try { await db.doc("messages/" + id).delete(); }
+      catch (e) { b.disabled = false; b.classList.remove("armed"); b.textContent = "Couldn’t remove. Try again"; }
+    });
+    return b;
+  }
+
+  let loadTimer = setTimeout(() => {
+    status.textContent = "The messages can’t be reached right now. They will appear when the connection comes back.";
+  }, 10000);
+  db.collection("messages").orderBy("createdAt", "asc").onSnapshot(
+    (snap) => {
+      if (!snap.metadata.fromCache) { clearTimeout(loadTimer); status.textContent = ""; }
+      render(snap.docs);
+    },
+    () => {
+      clearTimeout(loadTimer);
+      status.textContent = "The messages couldn’t be loaded on this visit.";
+    }
+  );
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = nameIn.value.trim(), relation = relIn.value.trim(), text = textIn.value.trim();
+    if (!name || !text) { formMsg.textContent = "Add a name and a message, then try again."; return; }
+    const onBehalf = isOwner && behalf.checked;
+    const ref = onBehalf ? db.collection("messages").doc() : db.doc("messages/" + uid);
+    const existing = onBehalf ? null : docs.get(uid);
+    const now = new Date().toISOString();
+    submit.disabled = true;
+    formMsg.textContent = "Saving…";
+    try {
+      await ref.set({
+        name, relation, text,
+        createdAt: (existing && existing.createdAt) || now,
+        updatedAt: now,
+        addedBy: onBehalf ? "owner" : "self",
+      });
+      touched = false;
+      if (onBehalf) {
+        nameIn.value = relIn.value = textIn.value = "";
+        formMsg.textContent = "Added. Thank you for passing it on.";
+      } else {
+        submit.textContent = "Save changes";
+        $("wall-form-title").textContent = "Your message";
+        formMsg.textContent = "Saved. Thank you.";
+      }
+    } catch (err) {
+      const code = err && err.code;
+      if (code === "invalid_argument") { readOnly(); }
+      else if (code === "quota_exceeded") { formMsg.textContent = "The message wall is full. Ask the page owner to make room."; }
+      else { formMsg.textContent = "Your message wasn’t saved. Check your connection and try again."; }
+    } finally {
+      submit.disabled = false;
+    }
+  });
+})();
+</script>
